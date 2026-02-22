@@ -1,0 +1,477 @@
+.v-rooms-page {
+    background-color: #0d1a1b;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+/* --- HEADER STYLES --- */
+.v-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 25px 0;
+    /* Затемнення фото під хедером */
+    background: linear-gradient(to bottom, rgba(18, 34, 35, 0.8) 0%, rgba(18, 34, 35, 0.4) 50%, transparent 100%);
+    border-bottom: 1px solid rgba(221, 223, 223, 0.1);
+    transition: all 0.4s ease;
+}
+
+.v-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Ліва частина: Меню та Мови --- */
+.v-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex: 1;
+}
+
+.v-menu-trigger {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    color: #DDDFDF;
+    padding: 0;
+}
+
+.v-burger {
+    width: 25px;
+    height: 1px;
+    background-color: #DDDFDF;
+    position: relative;
+    display: block;
+}
+
+.v-burger::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #DDDFDF;
+}
+
+.v-menu-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 300;
+}
+
+.v-lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.v-lang {
+    text-decoration: none;
+    color: #DDDFDF;
+    opacity: 0.3; /* Майже прозора */
+    transition: all 0.3s ease;
+}
+
+.v-lang.active {
+    opacity: 1;
+    font-weight: 600;
+}
+
+.v-lang-divider {
+    color: #DDDFDF;
+    opacity: 0.2;
+}
+
+/* --- Центральна частина: Логотип --- */
+.v-logo-box {
+    text-align: center;
+}
+
+.v-logo-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    text-transform: lowercase;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.v-logo-main {
+    color: #DDDFDF;
+    font-size: 22px;
+    letter-spacing: 8px;
+    font-weight: 200;
+    line-height: 1;
+    display: block;
+}
+
+.v-logo-sub {
+    color: #DDDFDF;
+    font-size: 9px;
+    letter-spacing: 4px;
+    opacity: 0.7;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Ефект при наведенні на логотип */
+.v-logo-link:hover {
+    opacity: 0.8;
+    transform: translateY(-1px); /* Легке підняття вгору */
+}
+
+.v-logo-link:active {
+    transform: translateY(0); /* Повернення при кліку */
+}
+
+/* --- Права частина: Кнопка --- */
+.v-nav-right {
+    display: flex;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.v-btn-book {
+    color: #DDDFDF;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 12px 55px;
+    border: 1px solid rgba(221, 223, 223, 0.3);
+    position: relative;
+    overflow: hidden; 
+    display: inline-block;
+    background: transparent;
+    z-index: 1;
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+.v-btn-book::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #122223; /* Ваш колір фону */
+    
+    /* Початковий стан: зсув вліво на 100% */
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1; /* Щоб фон був під текстом */
+}
+
+/* Ефект при наведенні */
+.v-btn-book:hover {
+    color: #DDDFDF; /* Текст залишається світлим */
+    border-color: #122223; /* Рамка стає кольору фону */
+}
+
+.v-btn-book:hover::before {
+    /* Фон виїжджає зліва направо */
+    transform: translateX(0);
+}
+
+/* Адаптивність */
+@media (max-width: 1024px) {
+    .v-nav-left, .v-nav-right {
+        gap: 20px;
+    }
+    .v-logo-main { font-size: 18px; letter-spacing: 5px; }
+}
+
+@media (max-width: 768px) {
+    .v-lang-switcher, .v-btn-book { display: none; } /* Спрощення для мобільних */
+}
+
+/* --- Hero Section --- */
+.v-rooms-hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.v-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/images/cottage-bg.jpg') center/cover no-repeat;
+    filter: brightness(0.7);
+    transform: scale(1.1);
+    transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1);
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.v-rooms-page.is-loaded .v-hero-bg {
+    transform: scale(1);
+}
+
+.v-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.v-hero-content h1 {
+    font-family: 'apercu pro', serif;
+    font-size: clamp(48px, 10vw, 110px);
+    font-weight: 200;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 20px;
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Анімація тексту в Hero */
+.v-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v-rooms-page.is-loaded .v-fade-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Секції Номерів --- */
+.v-room-section {
+    background-color: #0d1a1b;
+    padding: 100px 0; /* Збільшив відступ для "повітря" */
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.v-room-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    width: 100%;
+    max-width: 1600px;
+    align-items: center;
+}
+
+/* Фото номера */
+.v-room-image {
+    grid-column: 1 / 10; /* Повернув до краю, як на макеті */
+    grid-row: 1;
+    height: 600px; /* Оптимальна висота */
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v-room-image img {
+    width: 100%;
+    height: 120%; /* Більша висота для запасу паралаксу */
+    object-fit: cover;
+    will-change: transform;
+    transform: scale(1.1); /* Базовий зум для паралаксу */
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); /* Для hover */
+}
+
+/* Паралакс потребує відміни transition при скролі, JS це зробить автоматично через inline-стилі */
+
+.v-room-section:hover .v-room-image img {
+    transform: scale(1.15); /* Ефект при наведенні */
+}
+
+/* Інфо-картка */
+.v-room-info-card {
+    grid-column: 8 / 13;
+    grid-row: 1;
+    background-color: #f3d1ae;
+    padding: 80px 60px;
+    z-index: 10;
+    color: #1a1a1a;
+    box-shadow: 30px 30px 80px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(80px); /* Більше зміщення для глибини */
+    transition: all 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Стан появи (для JS) */
+.v-appear {
+    opacity: 1 !important;
+    transform: translate(0, 0) !important;
+}
+
+/* Текст в картці */
+.v-card-header { font-size: 11px; letter-spacing: 5px; margin-bottom: 35px; opacity: 0.5; }
+.v-room-title { font-family: 'apercu pro', serif; font-size: 48px; font-weight: 400; line-height: 1.1; margin-bottom: 40px; text-transform: uppercase; }
+.v-room-details-list { list-style: none; padding: 0; margin: 0 0 50px 0; }
+.v-room-details-list li { font-size: 14px; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; justify-content: space-between; }
+
+/* Кнопка "Дізнатись більше" */
+.v-details-link { text-decoration: none; color: #1a1a1a; font-size: 13px; display: inline-flex; align-items: center; gap: 20px; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 1px; }
+.v-arrow-circle { width: 45px; height: 45px; border: 1px solid rgba(0,0,0,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.4s; }
+.v-details-link:hover .v-arrow-circle { background-color: #1a1a1a; color: #f3d1ae; border-color: #1a1a1a; }
+
+/* Ціна */
+.v-price-block { border-top: 1px solid rgba(0,0,0,0.15); padding-top: 30px; }
+.v-price-row { display: flex; justify-content: space-between; align-items: baseline; }
+.v-price-amount { font-family: 'Tenor Sans', serif; font-size: 32px; }
+.v-price-period { font-size: 10px; letter-spacing: 2px; }
+
+/* --- Дзеркальний варіант --- */
+.v-room-grid--reverse .v-room-image {
+    grid-column: 4 / 13;
+}
+
+.v-room-grid--reverse .v-room-info-card {
+    grid-column: 1 / 6;
+    transform: translate(-40px, 80px); /* Початкове зміщення вбік */
+}
+
+/* --- Адаптивність --- */
+@media (max-width: 1200px) {
+    .v-room-info-card { grid-column: 7 / 13; padding: 50px 40px; }
+    .v-room-grid--reverse .v-room-info-card { grid-column: 1 / 7; }
+}
+
+@media (max-width: 991px) {
+    .v-room-section { padding: 40px 0; }
+    .v-room-grid { display: flex; flex-direction: column; }
+    .v-room-image { width: 100%; height: 400px; transform: translateY(30px); opacity: 1; }
+    .v-room-info-card { width: 90%; margin: -60px auto 0; transform: translateY(30px); opacity: 1; }
+    .v-room-grid--reverse .v-room-info-card { transform: translateY(30px); }
+    .v-hero-content h1 { letter-spacing: 10px; font-size: 40px; }
+}
+
+.v-footer {
+    background-color: #0d1a1b; /* Темний фон як на фото */
+    padding: 80px 40px 40px 40px; /* Великі відступи по боках */
+    color: #DDDFDF;
+    font-family: sans-serif;
+}
+
+.v-footer-container-fluid {
+    width: 100%;
+}
+
+/* Сітка 5 колон на весь екран */
+.v-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 100px;
+}
+
+.v-footer-title {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 30px;
+    cursor: pointer;
+    text-transform: none;
+}
+
+.v-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.v-footer-list li {
+    font-size: 14px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.v-footer-list li:hover {
+    opacity: 1;
+}
+
+/* Соцмережі та іконки оплат */
+.v-footer-socials {
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.v-footer-socials span {
+    cursor: pointer;
+}
+
+
+.v-pay-box {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 10px;
+    font-size: 10px;
+    opacity: 0.4;
+}
+
+/* НИЖНЯ ЛІНІЯ: РОЗПОДІЛ ПО КУТАХ */
+.v-footer-bottom {
+    display: flex;
+    justify-content: space-between; /* Копірайт зліва, розробник справа */
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.v-c-circle {
+    font-size: 18px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.v-developer span {
+    margin-left: 10px;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.v-developer i {
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* Адаптація для планшетів та телефонів */
+@media (max-width: 1024px) {
+    .v-footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .v-footer {
+        padding: 60px 20px 30px 20px;
+    }
+    .v-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .v-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+

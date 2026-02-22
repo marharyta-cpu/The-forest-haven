@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MICE | The Forest Haven</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/mice.css">
+</head>
+<body>
+
+    <div id="v-transition-overlay" class="v-active"></div>
+
+    <header class="v-header">
+    <div class="v-container">
+        <div class="v-nav-left">
+            <button class="v-menu-trigger" onclick="toggleMenu()">
+                <span class="v-burger"></span>
+                <span class="v-menu-text">MENU</span>
+            </button>
+        </div>
+
+        <div class="v-logo-box">
+            <a href="/index_en.html" class="v-logo-link">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+            </a>
+        </div>
+
+        <div class="v-nav-right">
+            <a href="/detail-pages/booking_en.html" class="v-btn-book">BOOK A ROOM</a>
+        </div>
+    </div>
+    </header>
+
+<div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> CLOSE
+        </button>
+        
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking_en.html" class="v-btn-book">BOOK A ROOM</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+            <ul class="v-menu-links">
+                <li onmouseenter="changeMenuPreview('rooms')" onclick="navigateToPage('../index_en.html#rooms')">
+                    <span class="v-num">(01)</span> COTTAGES & ROOMS/
+                </li>
+                <li onmouseenter="changeMenuPreview('restaurant')" onclick="navigateToPage('../index_en.html#food')">
+                    <span class="v-num">(02)</span> RESTAURANTS & BARS/
+                </li>
+                <li onmouseenter="changeMenuPreview('spa')" onclick="navigateToPage('../index_en.html#spa')">
+                    <span class="v-num">(03)</span> SPA & BEAUTY/
+                </li>
+                <li onmouseenter="changeMenuPreview('mice')" onclick="navigateToPage('../detail-pages/mice_en.html')">
+                    <span class="v-num">(04)</span> MICE/
+                </li>
+                <li onmouseenter="changeMenuPreview('active')" onclick="navigateToPage('../index_en.html#rest')">
+                    <span class="v-num">(05)</span> OUTDOOR ACTIVITIES/
+                </li>
+            </ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{ROOMS — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Rooms</h2>
+                <img id="menu-preview-img" src="/images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="v-mice-hero">
+    <div class="v-mice-content">
+        <h1 class="v-mice-title">MICE</h1>
+    </div>
+</section>
+
+<section class="v-corp-section">
+    <div class="v-corp-container">
+        <div class="v-corp-main">
+            <div class="v-corp-image-wrap">
+                <img src="/images/mice-conference-1.jpg" alt="Conference Hall" class="v-corp-img-main">
+                <h2 class="v-corp-title v-reveal">CORPORATE <br> MEETINGS</h2>
+            </div>
+        </div>
+
+        <div class="v-corp-details">
+            <div class="v-corp-text-block v-reveal">
+                <p class="v-corp-description">
+                    With our individual approach to organizing business events, a wide range of locations, 
+                    and banquet possibilities – add quality and elegance to your business activities, 
+                    including conferences, brand promotion meetings, or private business appointments.
+                </p>
+                <p class="v-corp-description">
+                    Your business partners and colleagues will enjoy perfectly organized events in the heart 
+                    of the enchanting nature of The Forest Haven Relax Park. We will make your business 
+                    meetings as efficient and convenient as possible thanks to conference halls tailored 
+                    specifically to your group's needs, multi-purpose equipment, and a professional team of experts.
+                </p>
+            </div>
+            <div class="v-corp-side-image">
+                <img src="/images/mice-conference-2.jpg" alt="Conference Room Detail" class="v-corp-img-side">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-halls-section">
+    <div class="v-halls-container">
+        <div class="v-hall-card v-reveal">
+            <div class="v-hall-header">
+                <span class="v-hall-area">( AREA: 134 M² )</span>
+                <h3 class="v-hall-title">NORTHERN<br>HALL</h3>
+            </div>
+            <div class="v-hall-info">
+                <div class="v-info-row">
+                    <span>Theater:<br>50 persons</span>
+                </div>
+                <div class="v-info-row">
+                    <span>Square / U-shape:<br>24 persons</span>
+                </div>
+                <div class="v-info-row">
+                    <span>Classroom:<br>30 persons</span>
+                </div>
+            </div>
+            <div class="v-hall-footer">
+                <div class="v-price">650 UAH<span>*</span> <small>/ HOUR</small></div>
+                <p class="v-price-note">* minimum booking time for the conference hall is 5 hours</p>
+            </div>
+        </div>
+
+        <div class="v-hall-card v-hall-offset v-reveal">
+            <div class="v-hall-header">
+                <span class="v-hall-area">( AREA: 110 M² )</span>
+                <h3 class="v-hall-title">SOUTHERN<br>HALL</h3>
+            </div>
+            <div class="v-hall-info">
+                <div class="v-info-row">
+                    <span>Theater:<br>50 persons</span>
+                </div>
+                <div class="v-info-row">
+                    <span>Square / U-shape:<br>24 persons</span>
+                </div>
+                <div class="v-info-row">
+                    <span>Classroom:<br>30 persons</span>
+                </div>
+            </div>
+            <div class="v-hall-footer">
+                <div class="v-price">650 UAH<span>*</span> <small>/ HOUR</small></div>
+                <p class="v-price-note">* minimum booking time for the conference hall is 5 hours</p>
+            </div>
+        </div>
+
+        <div class="v-hall-card v-reveal">
+            <div class="v-hall-header">
+                <span class="v-hall-area">( AREA: 244 M² )</span>
+                <h3 class="v-hall-title">GRAND<br>HALL</h3>
+            </div>
+            <div class="v-hall-info">
+                <div class="v-info-row">
+                    <span>Theater:<br>188 persons</span>
+                </div>
+                <div class="v-info-row">
+                    <span>Square / U-shape:<br>—</span>
+                </div>
+                <div class="v-info-row">
+                    <span>Classroom:<br>70 persons</span>
+                </div>
+            </div>
+            <div class="v-hall-footer">
+                <div class="v-price">1000 UAH<span>*</span> <small>/ HOUR</small></div>
+                <p class="v-price-note">* minimum booking time for the conference hall is 5 hours</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-banquet-section">
+    <div class="v-banquet-container">
+        <div class="v-banquet-image v-reveal">
+            <img src="/images/banquet-table.jpg" alt="Banquet Service Table">
+        </div>
+
+        <div class="v-banquet-content v-reveal">
+            <h2 class="v-banquet-title">BANQUET<br>SERVICE</h2>
+            
+            <p class="v-banquet-text">
+                For the organization and hosting of business meetings, conferences, corporate summits, 
+                product promotion seminars, and other special events, we offer the services of 
+                The Forest Haven banquet service. Conference halls and lobbies are ready to 
+                welcome their guests, and our hotel staff will ensure a high level of service 
+                for any professional or private event.
+            </p>
+
+            <div class="v-banquet-links">
+                <a href="/detail-pages/menu-variant-1.pdf" target="_blank" class="v-pdf-link">BANQUET MENU / OPTION 1</a>
+                <a href="/detail-pages/menu-variant-2.pdf" target="_blank" class="v-pdf-link">BANQUET MENU / OPTION 2</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="v-footer" id="#footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Restaurants & Bars/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest_en.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar_en.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar_en.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar_en.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">About Us/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history_en.html')">History</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts_en.html')">Contacts</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Cottages & Rooms/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms_en.html')">Rooms</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages_en.html')">Cottages</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet_en.html')">Chalet</li>
+                    <li onclick="navigateToPage('/detail-pages/villas_en.html')">Villas</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('spa_en.html')">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa_en.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness_en.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities_en.html')">Outdoor Activities/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice_en.html')">MICE/</h4>
+
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> ALL RIGHTS RESERVED 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                DEVELOPED BY <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="/js/script.js"></script>    
+</body>
+</html>

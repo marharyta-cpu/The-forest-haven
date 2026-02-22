@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Villa | The Forest Haven</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+    <link rel="stylesheet" href="/css/history.css">
+    <link rel="stylesheet" href="/css/forest-villa.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+</head>
+<body class="v-single-room-page">
+<div id="v-transition-overlay" class="v-active"></div>
+    <header class="v-header">
+        <div class="v-container">
+            <div class="v-nav-left">
+                <button class="v-menu-trigger" onclick="toggleMenu()">
+                    <span class="v-burger"></span>
+                    <span class="v-menu-text">MENU</span>
+                </button>
+            </div>
+            <div class="v-logo-box">
+                <a href="/detail-pages/villas_en.html" class="v-logo-link">
+                    <span class="v-logo-main">the forest haven</span>
+                    <span class="v-logo-sub">relax park</span>
+                </a>
+            </div>
+            <div class="v-nav-right">
+                <a href="/detail-pages/booking_en.html" class="v-btn-book">BOOK NOW</a>
+            </div>
+        </div>
+    </header>
+
+     <div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> CLOSE
+        </button>
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking_en.html" class="v-btn-book">BOOK NOW</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+            <ul class="v-menu-links">
+    <li onmouseenter="changeMenuPreview('rooms')" onclick="navigateToPage('../index_en.html#rooms')">
+        <span class="v-num">(01)</span> COTTAGES & ROOMS/
+    </li>
+    <li onmouseenter="changeMenuPreview('restaurant')" onclick="navigateToPage('../index_en.html#food')">
+        <span class="v-num">(02)</span> RESTAURANTS & BARS/
+    </li>
+    <li onmouseenter="changeMenuPreview('spa')" onclick="navigateToPage('../index_en.html#spa')">
+        <span class="v-num">(03)</span> SPA & BEAUTY/
+    </li>
+    <li onmouseenter="changeMenuPreview('mice')" onclick="navigateToPage('../detail-pages/mice_en.html')">
+        <span class="v-num">(04)</span> MICE/
+    </li>
+    <li onmouseenter="changeMenuPreview('active')" onclick="navigateToPage('../index_en.html#rest')">
+        <span class="v-num">(05)</span> OUTDOOR ACTIVITIES/
+    </li>
+</ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{ROOMS — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Rooms</h2>
+                <img id="menu-preview-img" src="/images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <main>
+        <section class="v-room-hero">
+            <div class="v-room-hero-bg" style="background-image: url('/images/villas.jpg');"></div>
+            
+            <div class="v-room-hero-content">
+                <h1>FOREST VILLA</h1>
+            </div>
+
+            <div class="v-room-hero-footer v-fade-up">
+                <div class="v-footer-container">
+                    <div class="v-spec-list">
+                        <div class="v-spec-item">Number of guests: <span>4</span></div>
+                        <div class="v-spec-item">Indoor area: <span>175 m²</span></div>
+                        <div class="v-spec-item">Check-in: <span>15:00</span></div>
+                        <div class="v-spec-item">Check-out: <span>12:00</span></div>
+                        <div class="v-spec-price">from <span>48300 UAH</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="v-room-details-dynamic">
+    <div class="v-details-grid v-appear-block">
+        <div class="v-details-main-img-wrapper v-fade-in-left">
+            <img src="/images/f-villa-detail-1.jpg" alt="Forest Villa Interior">
+        </div>
+
+        <div class="v-details-content-column">
+            <div class="v-details-small-img-wrapper v-fade-in-up">
+                <img src="/images/f-villa-detail-2.jpg" alt="Details" class="v-parallax-img">
+            </div>
+            
+            <div class="v-details-description v-fade-in-up">
+                <p>
+                    Forest Villa is perfectly suited for a getaway with family or a group of friends. It features a living room with a large dining table and a bar counter, a patio nestled in the heart of the endless forest, and the villa's highlight — a private spa with a Finnish sauna and a swimming pool, offering unforgettable views through panoramic windows!
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-room-amenities">
+    <div class="v-container">
+        <div class="v-amenities-grid">
+            
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M3 18v-8a2 2 0 012-2h14a2 2 0 012 2v8M3 14h18M7 8V6a1 1 0 011-1h8a1 1 0 011 1v2M4 14h16"/>
+                </svg>
+                <span class="v-amenity-label">DOUBLE BED</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M7 4h10M7 8h10M7 4v11M17 4v11M5 19l14-4M5 15l14 4"/>
+                </svg>
+                <span class="v-amenity-label">TERRACE</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M12 3l7 7H5l7-7zm0 0v15M8 18h8M6 18h2M16 18h2"/>
+                </svg>
+                <span class="v-amenity-label">OUTDOOR FURNITURE</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M5 12.55a11 11 0 0114 0M8.5 16.05a6 6 0 017 0"/>
+                    <circle cx="12" cy="19" r="1" fill="currentColor"/>
+                </svg>
+                <span class="v-amenity-label">WI - FI</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="7" width="18" height="7" rx="1"/>
+                    <path d="M7 17s1-2 1-3M12 17s1-2 1-3M17 17s1-2 1-3"/>
+                </svg>
+                <span class="v-amenity-label">AIR CONDITIONING</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M6 20V9c0-1 1-2 2-2h1M11 20V5c0-1 1-2 2-2h2c1 0 2 1 2 2v15M6 13h13"/>
+                </svg>
+                <span class="v-amenity-label">MINIBAR</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M18 10V7c0-2-1-3-3-3H6v16h12M6 8h9M15 13c1 0 2 1 2 2v1h-5v-1c0-1 1-2 3-2z"/>
+                </svg>
+                <span class="v-amenity-label">COFFEE MACHINE</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="7" width="18" height="11" rx="1"/>
+                    <path d="M8 20h8M12 18v2"/>
+                </svg>
+                <span class="v-amenity-label">TV</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M18 4v10M14 4v10M14 7h4M14 11h4M5 16c2-1 4-1 6 0s4 1 6 0"/>
+                </svg>
+                <span class="v-amenity-label">POOL ACCESS</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M12 20c-3-3-5-6-5-9 0-3 2-4 5-1s5 2 5 1c0 3-2 6-5 9zM7 14c-2-1-3-3-3-5s2-3 4-1M17 14c2-1 3-3 3-5s-2-3-4-1"/>
+                </svg>
+                <span class="v-amenity-label">SPA ACCESS</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M6 18a3 3 0 01-3-3V9h6v6a3 3 0 01-3 3zM13 18h6v-5h2V9h-8v9zM16 6v3M11 12h2"/>
+                </svg>
+                <span class="v-amenity-label">BREAKFAST</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M7 20V10c0-1 1-2 2-2h2a2 2 0 012 2v10M15 20v-7c0-1 1-2 2-2h2a2 2 0 012 2v7M7 13h6"/>
+                </svg>
+                <span class="v-amenity-label">MINI - TOILETRIES</span>
+            </div>
+
+            <div class="v-amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M4 16h16M12 16v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3m12-5c0-4-4-7-8-7s-8 3-8 7h16zM12 2v2"/>
+                </svg>
+                <span class="v-amenity-label">ROOM SERVICE</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="v-room-gallery">
+    <div class="v-gallery-wrapper">
+        <button class="v-gallery-nav v-prev" onclick="moveSlide(-1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        
+        <div class="v-gallery-viewport">
+            <div class="v-gallery-track" id="galleryTrack">
+                <div class="v-gallery-slide"><img src="/images/gallery-62.jpg" alt="1"></div>
+                <div class="v-gallery-slide"><img src="/images/gallery-63.jpg" alt="2"></div>
+                <div class="v-gallery-slide"><img src="/images/gallery-64.jpg" alt="3"></div>
+                <div class="v-gallery-slide"><img src="/images/gallery-65.jpg" alt="4"></div>
+                <div class="v-gallery-slide"><img src="/images/gallery-66.jpg" alt="5"></div>
+            </div>
+        </div>
+
+        <button class="v-gallery-nav v-next" onclick="moveSlide(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+    </div>
+
+    <div class="v-gallery-counter">
+        <span id="currentSlide">1</span> / 5
+    </div>
+</section>
+
+<footer class="v-footer" id="#footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Restaurants & Bars/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest_en.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar_en.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar_en.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar_en.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">About Us/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history_en.html')">History</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts_en.html')">Contacts</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Cottages & Rooms/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms_en.html')">Rooms</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages_en.html')">Cottages</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet_en.html')">Chalet</li>
+                    <li onclick="navigateToPage('/detail-pages/villas_en.html')">Villas</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/spa_en.html')">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa_en.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness_en.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities_en.html')">Outdoor Activities/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice_en.html')">MICE/</h4>
+
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> ALL RIGHTS RESERVED 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                DEVELOPED BY <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <div id="v-transition-overlay"></div>
+    <script src="/js/script.js"></script>
+    <script src="/js/rooms.js"></script>
+</body>
+</html>

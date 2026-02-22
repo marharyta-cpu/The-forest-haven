@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Активність | The Forest Haven</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/history.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+    <link rel="stylesheet" href="/css/activities.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+    <div id="v-transition-overlay" class="v-active"></div>
+    <header class="v-header">
+    <div class="v-container">
+        <div class="v-nav-left">
+            <button class="v-menu-trigger">
+                <span class="v-burger"></span>
+                <span class="v-menu-text">МЕНЮ</span>
+            </button>
+        </div>
+
+        <div class="v-logo-box">
+            <a href="/index.html" class="v-logo-link">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+            </a>
+        </div>
+
+        <div class="v-nav-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ НОМЕР</a>
+        </div>
+    </div>
+    </header>
+
+    <div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> ЗАКРИТИ
+        </button>
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+            <ul class="v-menu-links">
+    <li onmouseenter="changeMenuPreview('rooms')" onclick="navigateToPage('../index.html#rooms')">
+        <span class="v-num">(01)</span> КОТЕДЖІ ТА НОМЕРІ/
+    </li>
+    <li onmouseenter="changeMenuPreview('restaurant')" onclick="navigateToPage('../index.html#food')">
+        <span class="v-num">(02)</span> РЕСТОРАНИ ТА БАРИ/
+    </li>
+    <li onmouseenter="changeMenuPreview('spa')" onclick="navigateToPage('../index.html#spa')">
+        <span class="v-num">(03)</span> SPA & BEAUTY/
+    </li>
+    <li onmouseenter="changeMenuPreview('mice')" onclick="navigateToPage('../detail-pages/mice.html')">
+        <span class="v-num">(04)</span> MICE/
+    </li>
+    <li onmouseenter="changeMenuPreview('active')" onclick="navigateToPage('../index.html#rest')">
+        <span class="v-num">(05)</span> АКТИВНИЙ ВІДПОЧИНОК/
+    </li>
+</ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{НОМЕРИ — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Номери</h2>
+                <img id="menu-preview-img" src="/images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="v-act-hero">
+    <div class="v-act-bg">
+        <img src="/images/active-rest-bg.jpg" alt="Активний відпочинок у Verholy">
+        <div class="v-act-overlay"></div>
+    </div>
+
+    <div class="v-act-content">
+        <h1 class="v-act-title">АКТИВНИЙ ВІДПОЧИНОК</h1>
+    </div>
+</section>
+
+<section class="v-act-equestrian">
+    <div class="v-act-container">
+        
+        <div class="v-act-info">
+            <p class="v-act-description">
+                The Forest Haven пропонує тревел пригоду у справжньому безмежному лісі. 
+                Навколишнє середовище пропонує відвідувачам мальовничу фауну і унікальний 
+                природний ландшафт, а отже, ідеальні умови для активного відпочинку та 
+                різноманітних атракцій, як, наприклад, маршрути для шанувальників прогулянок верхи на конях.
+            </p>
+        </div>
+
+        <div class="v-act-main">
+            <h2 class="v-act-heading">КІННО -<br>СПОРТИВНИЙ<br>КОМПЛЕКС</h2>
+            
+            <div class="v-act-link-box">
+                <a href="/detail-pages/equestrian-menu.pdf" target="_blank" class="v-act-pdf-link">
+                    МЕНЮ ПОСЛУГ КІННО — СПОРТИВНОГО КОМПЛЕКСУ
+                </a>
+            </div>
+        </div>
+
+        <div class="v-act-visual">
+            <img src="/images/horse-profile.jpg" alt="Кінний комплекс">
+        </div>
+
+    </div>
+</section>
+
+<section class="v-act-pools">
+    <div class="v-pools-diagonal-line"></div>
+
+    <div class="v-pools-container">
+        <div class="v-pools-header">
+            <h2 class="v-pools-title">БАСЕЙНИ</h2>
+        </div>
+
+        <div class="v-pools-content">
+            <p class="v-pools-description">
+                На території комплексу розміщено 15 басейнів. У Pool Zone 
+                знаходяться великий, дитячий басейни та нова 
+                гідромасажна ванна, де можна провести свій незабутній і 
+                освіжаючий відпочинок в спекотні дні.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="v-pools-expand">
+    <div class="v-pool-card" style="background-image: url('/images/jacuzzi.jpg');">
+        <div class="v-pool-overlay"></div>
+        <div class="v-pool-content">
+            <h3 class="v-pool-label">ОСНОВНИЙ БАСЕЙН</h3>
+            <div class="v-pool-details">
+                <p class="v-pool-specs">Глибина: 120 – 180 см<br>Температура води: 27–29°C<br>Вікове обмеження: 12+</p>
+                <p class="v-pool-desc">Великий і дитячий басейни, надувні аксесуари для яскравих емоцій. Додатково можна підняти настрій в Pool bar.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="v-pool-card" style="background-image: url('/images/main-pool.jpg');">
+        <div class="v-pool-overlay"></div>
+        <div class="v-pool-content">
+            <h3 class="v-pool-label">ГІДРОМАСАЖНА ВАННА</h3>
+            <div class="v-pool-details">
+                <p class="v-pool-specs">Глибина: 110 см<br>Температура води: 30–33°C<br>Вікове обмеження: 12+</p>
+                <p class="v-pool-desc">Насправді немає кращого способу розслабити тіло, ніж гідромасажна ванна. Догляд за собою за допомогою гідромасажу дозволяє залишити світ позаду.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="v-pool-card" style="background-image: url('/images/premium-pool.jpg');">
+        <div class="v-pool-overlay"></div>
+        <div class="v-pool-content">
+            <h3 class="v-pool-label">БАСЕЙН PREMIUM</h3>
+            <div class="v-pool-details">
+                <p class="v-pool-specs">Глибина: 120 – 180 см<br>Температура води: 27–29°C<br>Вікове обмеження: 12+</p>
+                <p class="v-pool-desc">Відкритий басейн з підігрівом посеред соснового лісу. Обирай відпочинок у повній тиші та насолоджуйся видами.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-act-sport">
+    <div class="v-sport-diagonal-decor"></div>
+
+    <div class="v-sport-container">
+        <div class="v-sport-visual">
+            <img src="/images/sport-table-tennis.jpg" alt="Настільний теніс та спорт">
+        </div>
+
+        <div class="v-sport-info">
+            <h2 class="v-sport-title">СПОРТ</h2>
+            
+            <p class="v-sport-description">
+                Для прихильників здорового способу життя та любителів спорту 
+                The Forest Haven пропонує послугу оренди різноманітного 
+                рекреаційного обладнання. На запит ви можете взяти напрокат: 
+                велосипед, гіроскутер, лижі, пограти в настільний теніс чи стрітбол.
+            </p>
+
+            <div class="v-sport-link-wrapper">
+                <a href="/detail-pages/additional-services.pdf" target="_blank" class="v-sport-pdf-link">
+                    МЕНЮ ПОСЛУГ ДОДАТКОВОГО СЕРВІСУ
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-kids-section">
+
+    <div class="v-kids-container">
+        <div class="v-kids-header">
+            <h3 class="v-kids-title">ДЛЯ ДІТЕЙ</h3>
+        </div>
+
+        <div class="v-kids-content">
+            <p class="v-kids-description">
+                Дивовижний відпочинок та насичені подіями дні чекають ваших діточок в The Forest Haven. 
+                Ми пропонуємо чисельні заходи та послуги, спеціально розроблені для дітей різного віку, 
+                включаючи мотузковий парк, скутери, велосипеди, настільний теніс та спеціальні дитячі 
+                оздоровчі програми, водні ігри та розваги.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="v-kids-slider-section">
+    <div class="swiper v-kids-swiper">
+        <div class="swiper-wrapper">
+            
+            <div class="swiper-slide">
+                <div class="v-kids-slide-container">
+                    <div class="v-kids-slide-info">
+                        <h2 class="v-kids-slide-title">ДИТЯЧИЙ БАСЕЙН</h2>
+                        <p class="v-kids-slide-desc">
+                            Безпечний та комфортний басейн з підігрівом, створений спеціально 
+                            для найменших гостей. Глибина та температура води ідеально 
+                            підходять для безпечного плавання та ігор.
+                        </p>
+                    </div>
+                    <div class="v-kids-slide-image">
+                        <img src="/images/kids-pool.jpg" alt="Дитячий басейн">
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="v-kids-slide-container">
+                    <div class="v-kids-slide-info">
+                        <h2 class="v-kids-slide-title">ІГРОВА КІМНАТА</h2>
+                        <p class="v-kids-slide-desc">
+                            Простір для творчості та розваг під наглядом професійних аніматорів. 
+                            Великий вибір іграшок, розвиваючих ігор та зон для активного відпочинку.
+                        </p>
+                    </div>
+                    <div class="v-kids-slide-image">
+                        <img src="/images/kids-room.jpg" alt="Ігрова кімната">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="v-kids-navigation">
+            <div class="v-nav-arrow v-prev">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="19.5" stroke="white" stroke-opacity="0.2"/>
+                    <path d="M22 14L16 20L22 26" stroke="white" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div class="v-nav-arrow v-next">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="19.5" stroke="white" stroke-opacity="0.2"/>
+                    <path d="M18 14L24 20L18 26" stroke="white" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div class="v-slide-counter"><span id="current-slide">1</span> / 2</div>
+        </div>
+    </div>
+</section>
+
+<footer class="v-footer" id="#footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Ресторани та бари/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Про нас/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history.html')">Історія</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts.html')">Контакти</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Котеджі та номери/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms.html')">Номери</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages.html')">Котеджі</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet.html')">Шале</li>
+                    <li onclick="navigateToPage('/detail-pages/villas.html')">Вілли</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('spa.html')">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities.html')">Активний відпочинок/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice.html')">MICE/</h4>
+
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> УСІ ПРАВА ЗАХИЩЕНІ 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                РОЗРОБЛЕНО <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/js/script.js"></script>
+<script src="/js/activities.js"></script>
+</body>
+</html>

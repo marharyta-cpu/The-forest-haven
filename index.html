@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Forest Haven</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div id="v-transition-overlay" class="v-active"></div>
+
+    <header class="v-header">
+    <div class="v-container">
+        <div class="v-nav-left">
+            <button class="v-menu-trigger">
+                <span class="v-burger"></span>
+                <span class="v-menu-text">МЕНЮ</span>
+            </button>
+            <div class="v-lang-switcher">
+                <span class="v-lang active">UA</span>
+                <span class="v-lang-divider">/</span>
+                <a href="/index_en.html" class="v-lang">EN</a>
+            </div>
+        </div>
+
+        <div class="v-logo-box">
+            <a href="#" class="v-logo-link">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+            </a>
+        </div>
+
+        <div class="v-nav-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ НОМЕР</a>
+        </div>
+    </div>
+    </header>
+
+<section class="v-hero">
+    <div class="v-hero-bg">
+        <img src="images/bg.png" alt="Forest Haven">
+    </div>
+    
+    <div class="v-hero-content">
+        <div class="v-title-wrapper">
+            <span class="v-subtitle">RELAX PARK</span>
+            <h1 class="v-main-title">THE FOREST HAVEN</h1>
+        </div>
+    </div>
+</section>
+
+
+<template id="room-template">
+    <div class="v-room-item">
+        <div class="v-guest-header">
+            <span class="v-room-number-label">НОМЕР</span>
+            <span class="v-remove-room" onclick="removeRoom(this, event)">ВИДАЛИТИ —</span>
+        </div>
+        <div class="v-guest-row">
+            <span>Дорослі</span>
+            <div class="v-counter">
+                <button class="v-minus" type="button">—</button>
+                <span class="v-count-value adults-count">1</span>
+                <button class="v-plus" type="button">+</button>
+            </div>
+        </div>
+        <div class="v-guest-row">
+            <span>Діти</span>
+            <div class="v-counter">
+                <button class="v-minus" type="button">—</button>
+                <span class="v-count-value children-count">0</span>
+                <button class="v-plus" type="button">+</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+
+<div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> ЗАКРИТИ
+        </button>
+    
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ НОМЕР</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+            <ul class="v-menu-links">
+                <li onmouseenter="changeMenuPreview('rooms')" onclick="location.href='#rooms'">
+                    <span class="v-num">(01)</span> КОТЕДЖІ ТА НОМЕРІ/
+                </li>
+                <li onmouseenter="changeMenuPreview('restaurant')" onclick="location.href='#food'">
+                    <span class="v-num">(02)</span> РЕСТОРАНИ ТА БАРИ/
+                </li>
+                <li onmouseenter="changeMenuPreview('spa')" onclick="location.href='#spa'">
+                    <span class="v-num">(03)</span> SPA & BEAUTY/
+                </li>
+                <li onmouseenter="changeMenuPreview('mice')" onclick="location.href='/detail-pages/mice.html'"> 
+                    <span class="v-num">(04)</span> MICE/
+                </li>
+                <li onmouseenter="changeMenuPreview('active')" onclick="location.href='#rest'">
+                    <span class="v-num">(05)</span> АКТИВНИЙ ВІДПОЧИНОК/
+                </li>
+            </ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{НОМЕРИ — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Номери</h2>
+                <img id="menu-preview-img" src="images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="v-about-section" id="about">
+    <div class="v-container">
+        <h2 class="v-about-title">
+            ВІДПОЧИНОК — ЦЕ <br> МИСТЕЦТВО <br> БУТИ СОБОЮ
+        </h2>
+
+        <div class="v-about-content">
+            <div class="v-about-text">
+                <p>
+                    The Forest Haven — це простір, де архітектура розчиняється в природі. 
+                    Ми створили місце для тих, хто шукає тиші, але не готовий відмовлятися від комфорту. 
+                    Кожна деталь нашого парку націлена на відновлення вашого внутрішнього балансу серед столітніх сосен.
+                </p>
+                
+                <div class="v-learn-more" onclick="navigateToPage('/detail-pages/history.html')">
+                    <span class="v-btn-text">Дізнатись більше</span>
+                        <div class="v-circle-btn">
+                            <svg viewBox="0 0 64 64">
+                                <circle class="bg-circle" cx="32" cy="32" r="30"></circle>
+                                <circle class="progress-circle" cx="32" cy="32" r="30"></circle>
+                            </svg>
+                            <span class="v-arrow">→</span>
+                        </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<section class="v-rooms-slider-section" id="rooms">
+    <div class="v-slider-header">
+        <h2 class="v-slider-main-title">КОТЕДЖІ ТА НОМЕРИ</h2>
+    </div>
+
+    <div class="swiper v-rooms-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="v-slide-card">
+                    <img src="images/room-1.jpg" alt="Номери">
+                    <div class="v-slide-info">
+                        <span class="v-info-label">ДІЗНАТИСЯ БІЛЬШЕ</span>
+                        <h3 class="v-info-title" onclick="location.href='/detail-pages/rooms.html'">НОМЕРИ</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="v-slide-card">
+                    <img src="images/cottage-1.jpg" alt="Котеджі">
+                    <div class="v-slide-info">
+                        <span class="v-info-label">ДІЗНАТИСЯ БІЛЬШЕ</span>
+                        <h3 class="v-info-title" onclick="location.href='/detail-pages/cottages.html'">КОТЕДЖІ</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="v-slide-card">
+                    <img src="images/chalet-1.jpg" alt="Шале">
+                    <div class="v-slide-info">
+                        <span class="v-info-label">ДІЗНАТИСЯ БІЛЬШЕ</span>
+                        <h3 class="v-info-title" onclick="location.href='/detail-pages/chalet.html'">ШАЛЕ</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="v-slide-card">
+                    <img src="images/villa-1.jpg" alt="Вілли">
+                    <div class="v-slide-info">
+                        <span class="v-info-label">ДІЗНАТИСЯ БІЛЬШЕ</span>
+                        <h3 class="v-info-title" onclick="location.href='/detail-pages/villas.html'">ВІЛЛИ</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="swiper-button-next v-slider-next"></div>
+        <div class="swiper-button-prev v-slider-prev"></div>
+    </div>
+</section>
+
+<section class="v-food-section" id="food">
+    <div class="v-container">
+        <div class="v-food-grid">
+            <div class="v-food-info">
+                <span class="v-chapter">ГЛАВА 3. СТРАВИ ТА НАПОЇ</span>
+                <h2 class="v-food-main-title">ЇЖА З <br> ЛЮБОВ'Ю</h2>
+                <p class="v-food-description">
+                    Наші страви підкорять вас захоплюючими незабутніми природними ароматами, 
+                    ретельним підбором екологічно чистих інгредієнтів та авторською гастрономією.
+                </p>
+                
+                <ul class="v-food-list">
+                    <li onmouseenter="changeFoodPreview('foodforest')" 
+                        onclick="navigateToPage('/detail-pages/food-forest.html')" 
+                        class="active">
+                        FOOD & FOREST 
+                    </li>
+                    <li onmouseenter="changeFoodPreview('poolbar')" 
+                        onclick="navigateToPage('/detail-pages/pool-bar.html')">
+                        POOL BAR 
+                    </li>
+                    <li onmouseenter="changeFoodPreview('lobbybar')" 
+                        onclick="navigateToPage('/detail-pages/lobby-bar.html')">
+                        LOBBY BAR 
+                    </li>
+                    <li onmouseenter="changeFoodPreview('phytobar')" 
+                        onclick="navigateToPage('/detail-pages/phyto-bar.html')">
+                        PHYTO BAR 
+                    </li>
+                </ul>
+            </div>
+
+            <div class="v-food-visual">
+                <div class="v-image-wrapper main-img">
+                    <img id="food-main-img" src="images/rest-main.jpg" alt="Food & Forest Restaurant">
+                </div>
+                <div class="v-image-wrapper secondary-img">
+                    <img id="food-sub-img" src="images/rest-sub.jpg" alt="Interior">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-spa-grid-section" id="spa">
+    <div class="v-spa-row">
+        <div class="v-spa-item" onclick="navigateToPage('detail-pages/spa.html')">
+            <div class="v-spa-bg" style="background-image: url('images/spa-pool.jpg');"></div>
+            <div class="v-spa-overlay">
+                <div class="v-spa-info">
+                    <h2 class="v-spa-name">RELAX SPA</h2>
+                    <div class="v-learn-more">
+                        <span class="v-circle-text">ДІЗНАТИСЬ БІЛЬШЕ</span>
+                        <div class="v-circle-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-spa-item" onclick="navigateToPage('detail-pages/wellness.html')">
+            <div class="v-spa-bg" style="background-image: url('images/massage.jpg');"></div>
+            <div class="v-spa-overlay">
+                <div class="v-spa-info">
+                    <h2 class="v-spa-name">WELLNESS</h2>
+                    <div class="v-learn-more">
+                        <span class="v-circle-text">ДІЗНАТИСЬ БІЛЬШЕ</span>
+                        <div class="v-circle-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-active-rest-section" id="rest">
+    
+
+    <div class="v-container">
+        <div class="v-active-layout">
+            <div class="v-active-left v-reveal">
+                <span class="v-chapter">ГЛАВА 4</span>
+                <h2 class="v-active-title">АКТИВНИЙ <br> ВІДПОЧИНОК</h2>
+            </div>
+
+            <div class="v-active-right v-reveal" style="transition-delay: 0.2s;">
+                <p class="v-active-description">
+                    Ваш візит до The Forest Haven може бути настільки енергійно насиченим чи заспокійливим, 
+                    наскільки ви вирішите власноруч. Для тих, хто хоче спланувати насичений пригодами день...
+                </p>
+                
+                <div class="v-learn-more-btn" onclick="navigateToPage('detail-pages/activities.html')">
+                    <span class="v-btn-text">Дізнатись більше</span>
+                    <div class="v-btn-circle">
+                        <span class="v-btn-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="v-address-section" id="adress">
+    <div class="v-container">
+        
+        <div class="v-address-header v-reveal">
+            <span class="v-chapter-center">ГЛАВА 5</span>
+            <h2 class="v-address-main-title">АДРЕСА</h2>
+        </div>
+
+        <div class="v-address-centered-wrapper v-reveal">
+            <div class="v-address-card v-card-info">
+                <div class="v-card-content">
+                    <h3 class="v-info-title">ПРОВЕДИ СВІЙ <br> ВІДПОЧИНОК <br> САМЕ З НАМИ</h3>
+                    <p class="v-info-address">
+                        38701 Україна, Полтавська обл., Полтавський р-н, <br>
+                        с. Соснівка, вул. Соснова, 1
+                    </p>
+                </div>
+                
+                <div class="v-learn-more-btn dark" onclick="navigateToPage('detail-pages/booking.html')">
+                    <span class="v-btn-text">Забронювати</span>
+                    <div class="v-btn-circle">
+                        <span class="v-btn-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="v-footer" id="footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Ресторани та бари/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Про нас/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history.html')">Історія</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts.html')">Контакти</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Котеджі та номери/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms.html')">Номери</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages.html')">Котеджі</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet.html')">Шале</li>
+                    <li onclick="navigateToPage('/detail-pages/villas.html')">Вілли</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities.html')">Активний відпочинок/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice.html')">MICE/</h4>
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> УСІ ПРАВА ЗАХИЩЕНІ 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                РОЗРОБЛЕНО <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

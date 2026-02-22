@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness | The Forest Haven</title>
+     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/history.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+    <link rel="stylesheet" href="/css/wellness.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+    <div id="v-transition-overlay" class="v-active"></div>
+    <header class="v-header">
+    <div class="v-container">
+        <div class="v-nav-left">
+            <button class="v-menu-trigger">
+                <span class="v-burger"></span>
+                <span class="v-menu-text">МЕНЮ</span>
+            </button>
+            
+        </div>
+
+        <div class="v-logo-box">
+            <a href="/index.html" class="v-logo-link">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+            </a>
+        </div>
+
+        <div class="v-nav-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ НОМЕР</a>
+        </div>
+    </div>
+    </header>
+
+    <div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> ЗАКРИТИ
+        </button>
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+            <ul class="v-menu-links">
+    <li onmouseenter="changeMenuPreview('rooms')" onclick="navigateToPage('../index.html#rooms')">
+        <span class="v-num">(01)</span> КОТЕДЖІ ТА НОМЕРІ/
+    </li>
+    <li onmouseenter="changeMenuPreview('restaurant')" onclick="navigateToPage('../index.html#food')">
+        <span class="v-num">(02)</span> РЕСТОРАНИ ТА БАРИ/
+    </li>
+    <li onmouseenter="changeMenuPreview('spa')" onclick="navigateToPage('../index.html#spa')">
+        <span class="v-num">(03)</span> SPA & BEAUTY/
+    </li>
+    <li onmouseenter="changeMenuPreview('mice')" onclick="navigateToPage('../detail-pages/mice.html')">
+        <span class="v-num">(04)</span> MICE/
+    </li>
+    <li onmouseenter="changeMenuPreview('active')" onclick="navigateToPage('../index.html#rest')">
+        <span class="v-num">(05)</span> АКТИВНИЙ ВІДПОЧИНОК/
+    </li>
+</ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{НОМЕРИ — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Номери</h2>
+                <img id="menu-preview-img" src="/images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+ <section class="v-ff-hero">
+        <div class="v-ff-bg">
+            <img src="/images/massage.jpg" alt="Food and Forest Restaurant">
+            <div class="v-ff-overlay"></div>
+        </div>
+
+        <div class="v-ff-content">
+            <h1 class="v-ff-title">Wellness</h1>
+        </div>
+
+        <div class="v-ff-footer">
+        <div class="v-ff-footer-item">
+            <span class="v-ff-info-label">Години роботи:</span>
+            <span class="v-ff-info-value">8:30 - 20:00</span>
+        </div>
+        <div class="v-ff-footer-item">
+            <span class="v-ff-info-label">Child Free:</span>
+            <span class="v-ff-info-value">17:00 - 20:00</span>
+        </div>
+
+
+    </section>
+
+    <section class="v-ff-menu-section">
+    <div class="v-container v-ff-menu-grid">
+        
+        <div class="v-ff-menu-image">
+            <img src="/images/wellness.jpg" alt="pool-bar">
+        </div>
+
+        <div class="v-ff-menu-card">
+            <h2 class="v-ff-card-title">Ми пропонуємо:</h2>
+            <p class="v-ff-card-text">
+                - багатогранна програма професійних косметичних процедур для тіла, обличчя, рук і ніг<br>
+                - живильні процедури для тіла, які гарантують сяючий вигляд та глибоке розслаблення<br>
+                Ми з нетерпінням готові забезпечити тебе правильними косметичними засобами для персонального догляду, та допоможемо збалансувати енергії тіла, розуму та душі.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="v-wellness-services">
+    <div class="v-wellness-container">
+        <div class="v-wellness-info">
+            
+            <h2 class="v-wellness-title">ЕСТЕТИКА ОБЛИЧЧЯ ТА ТІЛА</h2>
+            
+            <p class="v-wellness-description">
+                Тіло — це відображення нас самих. А наша шкіра непостійна і мінлива — 
+                як протягом дня, так і протягом життя. У кожної людини свій стан шкіри. 
+                Тому ми пропонуємо індивідуальний підхід до догляду за шкірою та тілом.
+            </p>
+
+            <a href="/detail-pages/wellness-menu.pdf" target="_blank" class="v-wellness-pdf-link">
+                МЕНЮ ПОСЛУГ
+            </a>
+        </div>
+
+        <div class="v-wellness-image">
+            <img src="/images/facial-treatment.jpg" alt="Естетика обличчя та тіла">
+        </div>
+    </div>
+</section>
+
+<section class="v-wellness-massage">
+    <div class="v-wellness-container v-reverse">
+        
+        <div class="v-wellness-image">
+            <img src="/images/massage-therapy.jpg" alt="Масажні процедури">
+        </div>
+
+        <div class="v-wellness-info">
+            <div class="v-wellness-decor-spiral">
+    
+            </div>
+
+            <h2 class="v-wellness-title">МАСАЖІ</h2>
+            
+            <p class="v-wellness-description">
+                Приходьте і насолоджуйтесь розслаблюючими масажами! 
+                Діапазон вибору класичних масажів, до екзотичних з 
+                бамбуковими паличками або гречаними мішечками гарантує 
+                нашим відвідувачам добре самопочуття. Досвід нашої 
+                професійної команди до твоїх послуг.
+            </p>
+
+            <div class="v-wellness-link-wrapper">
+                <a href="/detail-pages/massage-menu.pdf" target="_blank" class="v-wellness-pdf-link">
+                    МЕНЮ ПОСЛУГ
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="v-footer" id="#footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Ресторани та бари/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Про нас/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history.html')">Історія</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts.html')">Контакти</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Котеджі та номери/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms.html')">Номери</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages.html')">Котеджі</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet.html')">Шале</li>
+                    <li onclick="navigateToPage('/detail-pages/villas.html')">Вілли</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('spa.html')">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities.html')">Активний відпочинок/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice.html')">MICE/</h4>
+
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> УСІ ПРАВА ЗАХИЩЕНІ 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                РОЗРОБЛЕНО <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/js/script.js"></script>
+<script src="/js/wellness.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+.v-mice-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Секція на весь екран */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                url('/images/mice-bg.jpg') no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+}
+
+.v-mice-title {
+    font-family: 'apercu pro', serif; /* Або інший Serif шрифт */
+    font-size: clamp(40px, 15vw, 100px); /* Адаптивний розмір */
+    color: #ffffff;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: miceFadeUp 1.5s ease-out forwards;
+}
+
+/* Ефект появи при завантаженні */
+@keyframes miceFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.v-mice-footer {
+    position: absolute;
+    bottom: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+.v-mice-scroll-hint {
+    color: rgba(255,255,255,0.6);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.v-corp-section {
+    background-color: #122223; /* Темно-зелений/чорний фон як на фото */
+    padding: 100px 0;
+    color: #fff;
+    overflow: hidden;
+}
+
+.v-corp-container {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Лівий блок */
+.v-corp-main {
+    flex: 0 0 60%;
+    position: relative;
+}
+
+.v-corp-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 600px;
+}
+
+.v-corp-img-main {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7); /* Робимо фото трохи темнішим для читабельності тексту */
+}
+
+.v-corp-title {
+    position: absolute;
+    top: 50%;
+    right: -15%; /* Заголовок виходить за межі фото */
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 90px);
+    line-height: 1.1;
+    font-weight: 300;
+    text-transform: uppercase;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Правий блок */
+.v-corp-details {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-left: 10%;
+    padding-bottom: 50px;
+}
+
+.v-corp-text-block {
+    max-width: 450px;
+    margin-bottom: 50px;
+}
+
+.v-corp-description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.v-corp-side-image {
+    width: 100%;
+    height: 350px;
+    margin-right: -100px; /* Винос фото праворуч */
+}
+
+.v-corp-img-side {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Адаптація для планшетів та телефонів */
+@media (max-width: 1024px) {
+    .v-corp-container {
+        flex-direction: column;
+    }
+    .v-corp-main, .v-corp-details {
+        flex: 0 0 100%;
+        padding: 20px;
+    }
+    .v-corp-title {
+        right: 0;
+        position: relative;
+        transform: none;
+        margin-top: -50px;
+        text-align: center;
+    }
+    .v-corp-text-block {
+        max-width: 100%;
+    }
+}
+
+.v-halls-section {
+    background-color: #122223; /* Темний фон секції */
+    padding: 120px 0 200px;
+}
+
+.v-halls-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    align-items: flex-start;
+}
+
+/* Картка залу */
+.v-hall-card {
+    background-color: #e5c9a6; /* Бежевий колір карток */
+    padding: 50px 40px;
+    width: 400px;
+    color: #2c3131;
+    display: flex;
+    flex-direction: column;
+    min-height: 700px;
+    position: relative;
+}
+
+/* Зміщення середньої картки нижче */
+.v-hall-offset {
+    margin-top: 150px;
+}
+
+.v-hall-area {
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.v-hall-title {
+    font-family: 'apercu pro', serif;
+    font-size: 50px;
+    line-height: 1;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+}
+
+/* Блок з іконками розсадки */
+.v-hall-info {
+    flex-grow: 1;
+}
+
+.v-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(44, 49, 49, 0.15);
+}
+
+.v-info-row span {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+.v-info-row img {
+    width: 30px;
+    height: auto;
+    opacity: 0.8;
+}
+
+/* Футер картки з ціною */
+.v-hall-footer {
+    margin-top: 40px;
+}
+
+.v-price {
+    font-family: 'apercu pro', serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.v-price span {
+    font-size: 20px;
+    vertical-align: top;
+}
+
+.v-price small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-left: 10px;
+    font-family: sans-serif;
+}
+
+.v-price-note {
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+/* Адаптивність */
+@media (max-width: 1200px) {
+    .v-halls-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .v-hall-offset {
+        margin-top: 0;
+    }
+    .v-hall-card {
+        width: 100%;
+        max-width: 500px;
+        min-height: auto;
+    }
+}
+
+.v-banquet-section {
+    background-color: #122223; /* Темний фон */
+    padding: 100px 0;
+    color: #fff;
+    overflow: hidden;
+}
+
+.v-banquet-container {
+    display: flex;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 80px;
+}
+
+/* Блок із зображенням */
+.v-banquet-image {
+    flex: 0 0 55%;
+    height: 700px;
+}
+
+.v-banquet-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Контентний блок */
+.v-banquet-content {
+    flex: 0 0 35%;
+}
+
+.v-banquet-title {
+    font-family: 'apercu pro', serif;
+    font-size: 70px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.v-banquet-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+/* Стилізація посилань на PDF */
+.v-banquet-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.v-pdf-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    display: inline-block;
+    width: fit-content;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Лінія під посиланням (як на скріншоті) */
+.v-pdf-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.4);
+    transition: background-color 0.3s ease;
+}
+
+.v-pdf-link:hover::after {
+    background-color: #e5c9a6; /* Колір стає бежевим при наведенні */
+}
+
+/* Адаптивність */
+@media (max-width: 1024px) {
+    .v-banquet-container {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+    .v-banquet-image {
+        width: 100%;
+        height: 400px;
+    }
+    .v-banquet-content {
+        width: 100%;
+    }
+    .v-banquet-title {
+        font-size: 50px;
+    }
+}

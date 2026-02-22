@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food & Forest | The Forest Haven</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/history.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+    <link rel="stylesheet" href="/css/food-forest.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="v-transition-overlay" class="v-active"></div>
+    <header class="v-header">
+    <div class="v-container">
+        <div class="v-nav-left">
+            <button class="v-menu-trigger" onclick="toggleMenu()">
+                <span class="v-burger"></span>
+                <span class="v-menu-text">MENU</span>
+            </button>
+        </div>
+
+        <div class="v-logo-box">
+            <a href="/index_en.html" class="v-logo-link">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+            </a>
+        </div>
+
+        <div class="v-nav-right">
+            <a href="/detail-pages/booking_en.html" class="v-btn-book">BOOK A ROOM</a>
+        </div>
+    </div>
+    </header>
+
+    <div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> CLOSE
+        </button>
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking_en.html" class="v-btn-book">BOOK NOW</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+           <ul class="v-menu-links">
+    <li onmouseenter="changeMenuPreview('rooms')" onclick="navigateToPage('../index_en.html#rooms')">
+        <span class="v-num">(01)</span> COTTAGES & ROOMS/
+    </li>
+    <li onmouseenter="changeMenuPreview('restaurant')" onclick="navigateToPage('../index_en.html#food')">
+        <span class="v-num">(02)</span> RESTAURANTS & BARS/
+    </li>
+    <li onmouseenter="changeMenuPreview('spa')" onclick="navigateToPage('../index_en.html#spa')">
+        <span class="v-num">(03)</span> SPA & BEAUTY/
+    </li>
+    <li onmouseenter="changeMenuPreview('mice')" onclick="navigateToPage('../detail-pages/mice_en.html')">
+        <span class="v-num">(04)</span> MICE/
+    </li>
+    <li onmouseenter="changeMenuPreview('active')" onclick="navigateToPage('../index_en.html#rest')">
+        <span class="v-num">(05)</span> OUTDOOR ACTIVITIES/
+    </li>
+</ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{ROOMS — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Rooms</h2>
+                <img id="menu-preview-img" src="/images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <section class="v-ff-hero">
+        <div class="v-ff-bg">
+            <img src="/images/food-forest-bg.jpg" alt="Food and Forest Restaurant">
+            <div class="v-ff-overlay"></div>
+        </div>
+
+        <div class="v-ff-content">
+            <h1 class="v-ff-title">FOOD & FOREST</h1>
+        </div>
+
+        <div class="v-ff-footer">
+        <div class="v-ff-footer-item">
+            <span class="v-ff-info-label">HALLS:</span>
+            <span class="v-ff-info-value">MAIN / TERRACE / VIP</span>
+        </div>
+        <div class="v-ff-footer-item">
+            <span class="v-ff-info-label">SCHEDULE:</span>
+            <span class="v-ff-info-value">11:00 — until the last guest</span>
+        </div>
+        </div>
+
+    </section>
+
+    <section class="v-ff-menu-section">
+    <div class="v-container v-ff-menu-grid">
+        
+        <div class="v-ff-menu-image">
+            <img src="/images/menu-preview.jpg" alt="Food & Forest Interior">
+        </div>
+
+        <div class="v-ff-menu-card">
+            <h2 class="v-ff-card-title">FOOD & FOREST MENU</h2>
+            <p class="v-ff-card-text">
+                Modern cuisine with an emphasis on local products. 
+                Experimenting with local traditions and masterfully 
+                combining Ukrainian cuisine with European styles, 
+                our Chef has created an original menu with creative 
+                presentation and exceptional taste qualities.
+            </p>
+            <a href="/detail-pages/ff-menu.pdf" target="_blank" class="v-ff-menu-link">
+                VIEW MENU
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<footer class="v-footer" id="#footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Restaurants & Bars/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest_en.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar_en.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar_en.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar_en.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">About Us/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history_en.html')">History</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts_en.html')">Contacts</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Cottages & Rooms/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms_en.html')">Rooms</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages_en.html')">Cottages</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet_en.html')">Chalet</li>
+                    <li onclick="navigateToPage('/detail-pages/villas_en.html')">Villas</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/spa_en.html')">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa_en.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness_en.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities_en.html')">Outdoor Activities/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice_en.html')">MICE/</h4>
+
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> ALL RIGHTS RESERVED 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                DEVELOPED BY <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/js/script.js"></script>
+
+</body>
+</html>

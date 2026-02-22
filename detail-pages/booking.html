@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронювання | The Forest Haven</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap');
+
+        :root {
+            --bg: #0d1a1b;
+            --accent: #a3907e;
+            --white: #ffffff;
+            --dim: rgba(255, 255, 255, 0.3);
+            --border: rgba(255, 255, 255, 0.08);
+            --selection: rgba(163, 144, 126, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+        /* HEADER */
+        .header { text-align: center; margin-bottom: 60px; }
+        .tag { font-size: 10px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 10px; }
+        .title { font-size: clamp(32px, 5vw, 64px); font-weight: 100; text-transform: uppercase; }
+
+        /* КРОК 1: КАТЕГОРІЇ */
+        .section-label { font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; margin: 50px 0 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .item-card { display: flex; justify-content: space-between; align-items: center; padding: 22px 25px; border: 1px solid var(--border); cursor: pointer; transition: 0.3s; }
+        .item-card:hover { border-color: var(--accent); background: rgba(255,255,255,0.02); padding-left: 30px; }
+        .item-name { font-size: 17px; font-weight: 200; text-transform: uppercase; }
+        .item-meta { font-size: 10px; color: var(--dim); text-transform: uppercase; }
+
+        /* КРОК 2 */
+        .step-2 { display: none; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .back-link { background: none; border: none; color: var(--dim); cursor: pointer; margin-bottom: 30px; text-transform: uppercase; font-size: 10px; letter-spacing: 2px; }
+
+        .booking-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; margin-top: 20px; }
+
+        /* КАЛЕНДАР */
+        .calendar-box { background: rgba(255,255,255,0.01); padding: 30px; border: 1px solid var(--border); }
+        .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+        .day { padding: 14px 0; font-size: 13px; cursor: pointer; font-weight: 200; }
+        .day.selected { background: var(--accent) !important; color: var(--bg) !important; font-weight: 600; }
+        .day.in-range { background: var(--selection); }
+        .day-label { font-size: 9px; color: var(--dim); margin-bottom: 15px; text-transform: uppercase; }
+
+        /* ПОЛЯ */
+        .field-group { margin-bottom: 30px; }
+        .field-label { font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
+        .field-display { font-size: 20px; font-weight: 100; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        
+        .input-dark { background: none; border: none; border-bottom: 1px solid var(--border); color: white; width: 100%; padding: 10px 0; font-size: 18px; outline: none; margin-bottom: 20px; font-weight: 100; }
+        .input-dark:focus { border-color: var(--accent); }
+
+        .guest-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .counter { display: flex; align-items: center; gap: 15px; }
+        .btn-c { background: none; border: 1px solid var(--accent); color: white; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+        .val { font-size: 20px; font-weight: 200; min-width: 25px; text-align: center; }
+
+        .price-summary { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .total-price { font-size: 42px; font-weight: 100; color: var(--accent); }
+
+        .confirm-btn { width: 100%; padding: 22px; background: var(--accent); color: var(--bg); border: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; margin-top: 20px; }
+        .confirm-btn:disabled { background: #1a2425; color: #333; cursor: not-allowed; }
+        .error { color: #ff5e5e; font-size: 11px; margin-top: 10px; display: none; text-transform: uppercase; }
+
+        /* ВІКНО ПІДТВЕРДЖЕННЯ */
+        .modal-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(13, 26, 27, 0.98); z-index: 1000; 
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content { 
+            max-width: 500px; width: 100%; text-align: center; 
+            border: 1px solid var(--border); padding: 60px 40px; 
+            animation: modalFade 0.5s ease forwards;
+        }
+        @keyframes modalFade { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .modal-title { font-size: 32px; font-weight: 100; text-transform: uppercase; margin-bottom: 20px; color: var(--accent); }
+        .modal-text { font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--dim); margin-bottom: 40px; }
+        .btn-close { background: var(--accent); color: var(--bg); border: none; padding: 15px 40px; text-transform: uppercase; font-weight: 700; cursor: pointer; letter-spacing: 2px; }
+
+        @media (max-width: 768px) { .category-grid, .booking-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div id="v-transition-overlay" class="v-active"></div>
+<div class="container">
+    <div id="step-1">
+        <header class="header"><span class="tag">The Forest Haven</span><h1 class="title">Забронювати</h1></header>
+        <div id="list-container"></div>
+    </div>
+
+    <div id="step-2" class="step-2">
+        <button class="back-link" onclick="location.reload()">← Назад до списку</button>
+        <h2 id="room-title" class="title" style="font-size: 28px; margin-bottom: 40px; text-align:left;">---</h2>
+
+        <div class="booking-layout">
+            <div class="calendar-box">
+                <div class="cal-head">
+                    <button onclick="changeMonth(-1)" style="background:none; border:none; color:white; cursor:pointer;">←</button>
+                    <div id="month-label" style="text-transform: uppercase; letter-spacing: 2px;">Січень 2026</div>
+                    <button onclick="changeMonth(1)" style="background:none; border:none; color:white; cursor:pointer;">→</button>
+                </div>
+                <div class="days-grid" id="days-grid"></div>
+            </div>
+
+            <div class="booking-form">
+                <div class="field-group">
+                    <span class="field-label">Ваші дані</span>
+                    <input type="text" id="user-name" class="input-dark" placeholder="Ім'я та Прізвище">
+                    <input type="tel" id="user-phone" class="input-dark" placeholder="+380 00 000 00 00">
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Період</span>
+                    <div class="field-display" id="date-text">Оберіть дати</div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Гості (Обмеження: <span id="room-max">0</span> ос.)</span>
+                    <div class="guest-row">
+                        <span>Дорослі / 12+ років</span>
+                        <div class="counter"><button class="btn-c" onclick="updG('adults',-1)">-</button><span class="val" id="adults-val">1</span><button class="btn-c" onclick="updG('adults',1)">+</button></div>
+                    </div>
+                    <div class="guest-row">
+                        <div><span>Діти (6-12 років)</span></div>
+                        <div class="counter"><button class="btn-c" onclick="updG('kidsPay',-1)">-</button><span class="val" id="kidsPay-val">0</span><button class="btn-c" onclick="updG('kidsPay',1)">+</button></div>
+                    </div>
+                    <div class="guest-row">
+                        <div><span>Діти (до 6 років)</span></div>
+                        <div class="counter"><button class="btn-c" onclick="updG('kidsFree',-1)">-</button><span class="val" id="kidsFree-val">0</span><button class="btn-c" onclick="updG('kidsFree',1)">+</button></div>
+                    </div>
+                    <div id="error" class="error">Перевищено ліміт місткості</div>
+                </div>
+
+                <div class="price-summary">
+                    <span class="field-label">Разом</span>
+                    <div class="total-price"><span id="total-val">0</span> грн</div>
+                </div>
+
+                <button class="confirm-btn" id="book-btn" disabled onclick="submitBooking()">Забронювати</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal-content">
+        <div class="modal-title">Дякуємо!</div>
+        <p class="modal-text">
+            Ваш запит на бронювання отримано. <br><br>
+            Найближчим часом наш менеджер зв'яжеться з вами за вказаним номером телефону для підтвердження наявності місць та уточнення деталей вашого візиту.
+        </p>
+        <button class="btn-close" onclick="window.location.href='/index.html'">Зрозуміло</button>
+    </div>
+</div>
+
+<script>
+    let price = 0, max = 0, checkIn = null, checkOut = null, selectedName = "";
+    let counts = { adults: 1, kidsPay: 0, kidsFree: 0 };
+    let calDate = new Date(2026, 0, 1);
+
+    const categories = [
+                { title: "Номери", items: [
+                    {n: 'Напівлюкс', m: 2, p: 11500}, {n: 'Делюкс студіо', m: 2, p: 12650},
+                    {n: 'Люкс', m: 2, p: 13800}, {n: 'Family Suite', m: 3, p: 15525}]
+                },
+                { title: "Котеджі", items: [
+                    {n: 'Сімейний котедж', m: 3, p: 17825}, {n: 'PREMIUM ЛЮКС 5-7', m: 2, p: 16100},
+                    {n: 'PREMIUM 8-28', m: 3, p: 14375}, {n: 'PREMIUM ЛЮКС 29-33', m: 4, p: 22425},
+                    {n: 'RELAX PREMIUM КОТЕДЖ', m: 5, p: 37950}]
+                },
+                { title: "ШАЛЕ", items: [
+                    {n: 'ШАЛЕ 1', m: 6, p: 48300}, {n: 'ШАЛЕ 2', m: 8, p: 55200},
+                    {n: 'ШАЛЕ 3', m: 10, p: 66800}, {n: 'ШАЛЕ 4', m: 10, p: 82800}]
+                },
+                { title: "Вілли", items: [
+                    {n: 'Forest Villa', m: 4, p: 48300}, {n: 'Forest Villa Люкс', m: 10, p: 73600}]
+                }
+            ];
+
+    const listCont = document.getElementById('list-container');
+    categories.forEach(cat => {
+        let html = `<div class="section-label">${cat.title}</div><div class="category-grid">`;
+        cat.items.forEach(i => {
+            html += `<div class="item-card" onclick="selectRoom('${i.n}', ${i.m}, ${i.p})">
+                     <span class="item-name">${i.n}</span><span class="item-meta">Max: ${i.m}</span></div>`;
+        });
+        html += `</div>`;
+        listCont.innerHTML += html;
+    });
+
+    function selectRoom(n, m, p) {
+        max = m; price = p; selectedName = n;
+        document.getElementById('room-title').innerText = n;
+        document.getElementById('room-max').innerText = m;
+        document.getElementById('step-1').style.display = 'none';
+        document.getElementById('step-2').style.display = 'block';
+        renderCal(); calc();
+    }
+
+    function renderCal() {
+        const grid = document.getElementById('days-grid'); grid.innerHTML = '';
+        ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].forEach(w => grid.innerHTML += `<div class="day-label">${w}</div>`);
+        const y = calDate.getFullYear(), m = calDate.getMonth();
+        document.getElementById('month-label').innerText = calDate.toLocaleString('uk-UA', {month:'long', year:'numeric'});
+        const first = new Date(y, m, 1).getDay();
+        const shift = first === 0 ? 6 : first - 1;
+        for(let i=0; i<shift; i++) grid.innerHTML += `<div class="day empty"></div>`;
+        for(let d=1; d<=new Date(y, m+1, 0).getDate(); d++) {
+            const curr = new Date(y, m, d);
+            let cls = 'day';
+            if(checkIn && curr.getTime()===checkIn.getTime() || checkOut && curr.getTime()===checkOut.getTime()) cls+=' selected';
+            if(checkIn && checkOut && curr > checkIn && curr < checkOut) cls+=' in-range';
+            grid.innerHTML += `<div class="${cls}" onclick="setD(${y},${m},${d})">${d}</div>`;
+        }
+    }
+
+    function setD(y,m,d) {
+        const dObj = new Date(y,m,d);
+        if(!checkIn || (checkIn && checkOut)) { checkIn=dObj; checkOut=null; }
+        else if(dObj > checkIn) { checkOut=dObj; }
+        else { checkIn=dObj; }
+        renderCal(); calc();
+    }
+
+    function updG(t, v) {
+        counts[t] = Math.max(t==='adults'?1:0, counts[t]+v);
+        document.getElementById(t+'-val').innerText = counts[t];
+        calc();
+    }
+
+    function calc() {
+        const nights = checkIn && checkOut ? (checkOut - checkIn)/(1000*60*60*24) : 0;
+        const isOver = (counts.adults + counts.kidsPay) > max;
+        document.getElementById('error').style.display = isOver ? 'block' : 'none';
+        document.getElementById('date-text').innerText = nights ? `${checkIn.toLocaleDateString()} — ${checkOut.toLocaleDateString()} (${nights} н.)` : "Оберіть дати";
+        const total = nights * (price + (counts.kidsPay * 4000));
+        document.getElementById('total-val').innerText = total.toLocaleString();
+        document.getElementById('book-btn').disabled = !nights || isOver;
+    }
+
+    function submitBooking() {
+        const name = document.getElementById('user-name').value;
+        const phone = document.getElementById('user-phone').value;
+        if(!name || !phone) { alert("Будь ласка, заповніть ім'я та телефон"); return; }
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function changeMonth(v) { calDate.setMonth(calDate.getMonth()+v); renderCal(); }
+</script>
+
+</body>
+</html>

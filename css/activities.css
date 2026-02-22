@@ -1,0 +1,603 @@
+/* --- СЕКЦІЯ АКТИВНИЙ ВІДПОЧИНОК --- */
+.v-act-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* На весь екран */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0d1a1b;
+    overflow: hidden;
+}
+
+.v-act-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.v-act-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Фото заповнює простір без деформації */
+    display: block;
+}
+
+/* Затемнення для кращої читабельності білого тексту */
+.v-act-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25); 
+}
+
+.v-act-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.v-act-title {
+    font-family: 'apercu pro', serif;
+    /* Адаптивний розмір: великий на десктопі, акуратний на мобільних */
+    font-size: clamp(32px, 8vw, 90px);
+    color: #ffffff;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    line-height: 1.2;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Адаптація для малих екранів */
+@media (max-width: 768px) {
+    .v-act-hero {
+        height: 70vh; /* Трохи зменшуємо висоту на телефонах */
+    }
+}
+
+/* Основна секція */
+.v-act-equestrian {
+    background-color: #122223; /* Чорний фон як на макеті */
+    padding: 120px 0;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.v-act-container {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    align-items: flex-end; /* Вирівнювання по низу */
+}
+
+/* Опис зліва */
+.v-act-info {
+    flex: 1;
+    padding-right: 60px;
+}
+
+.v-act-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 350px;
+    font-weight: 300;
+}
+
+/* Центральний блок з текстом */
+.v-act-main {
+    flex: 1.5;
+    z-index: 2;
+}
+
+.v-act-heading {
+    font-family: 'apercu pro', serif;
+    font-size: clamp(40px, 6vw, 85px);
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    font-weight: 300;
+    letter-spacing: -1px;
+}
+
+/* Посилання на PDF */
+.v-act-pdf-link {
+    display: inline-block;
+    color: #ffffff;
+    font-family: 'apercu pro', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.v-act-pdf-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.v-act-pdf-link:hover::after {
+    background-color: #ffffff;
+}
+
+/* Фото справа */
+.v-act-visual {
+    flex: 1.2;
+    margin-bottom: -50px; /* Створює ефект виходу за межі */
+}
+
+.v-act-visual img {
+    width: 100%;
+    height: auto;
+    filter: brightness(0.8); /* Трохи приглушуємо яскравість */
+}
+
+/* Адаптивність */
+@media (max-width: 1100px) {
+    .v-act-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .v-act-info {
+        order: 2;
+        padding-right: 0;
+        margin-top: 40px;
+    }
+    .v-act-main {
+        order: 1;
+    }
+    .v-act-visual {
+        order: 3;
+        margin-top: 50px;
+        width: 100%;
+    }
+}
+/* Секція Басейни */
+.v-act-pools {
+    background-color: #122223; /* Темно-зелений фірмовий фон */
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+
+
+.v-pools-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    z-index: 2;
+    align-items: flex-end; /* Вирівнювання по низу як у макеті */
+}
+
+/* Заголовок зліва */
+.v-pools-header {
+    flex: 1;
+}
+
+.v-pools-title {
+    font-family: 'apercu pro', serif;
+    font-size: clamp(40px, 8vw, 100px);
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* Текст справа */
+.v-pools-content {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.v-pools-description {
+    max-width: 450px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.5); /* Напівпрозорий текст */
+    font-weight: 300;
+}
+
+/* Адаптивність для планшетів та смартфонів */
+@media (max-width: 992px) {
+    .v-pools-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+    
+    .v-pools-content {
+        justify-content: flex-start;
+    }
+    
+    .v-pools-description {
+        max-width: 100%;
+    }
+}
+
+.v-pools-expand {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+}
+
+.v-pool-card {
+    position: relative;
+    flex: 1; /* Рівна ширина для всіх спочатку */
+    background-size: cover;
+    background-position: center;
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px 40px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.v-pool-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    transition: background 0.5s ease;
+}
+
+.v-pool-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    width: 100%;
+}
+
+.v-pool-label {
+    font-family: 'Apercu Pro', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+    transition: transform 0.6s ease;
+}
+
+/* Детальна інформація, яка спочатку прихована */
+.v-pool-details {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.6s ease;
+    margin-top: 20px;
+}
+
+.v-pool-specs {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.v-pool-desc {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+/* --- ЕФЕКТ ПРИ НАВЕДЕННІ --- */
+.v-pool-card:hover {
+    flex: 2.5; /* Секція розширюється */
+}
+
+.v-pool-card:hover .v-pool-label {
+    transform: translateY(-20px); /* Заголовок "підлітає" вгору */
+}
+
+.v-pool-card:hover .v-pool-details {
+    max-height: 400px; /* Показуємо деталі */
+    opacity: 1;
+    transform: translateY(-20px);
+}
+
+.v-pool-card:hover .v-pool-overlay {
+    background: rgba(0, 0, 0, 0.5); /* Затемнюємо фон для читабельності тексту */
+}
+
+/* Мобільна версія */
+@media (max-width: 768px) {
+    .v-pools-expand {
+        flex-direction: column;
+        height: auto;
+    }
+    .v-pool-card {
+        height: 33.3vh;
+        flex: none;
+    }
+    .v-pool-card:hover {
+        height: 60vh;
+        flex: none;
+    }
+}
+
+/* Основний контейнер секції СПОРТ */
+.v-act-sport {
+    background-color: #122223; /* Фірмовий темно-зелений */
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Діагональна лінія у правому верхньому куті */
+.v-sport-diagonal-decor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(to top left, transparent 49.5%, rgba(255,255,255,0.1) 50%, transparent 50.5%);
+    pointer-events: none;
+}
+
+.v-sport-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    align-items: center;
+}
+
+/* Блок з фото */
+.v-sport-visual {
+    flex: 1;
+}
+
+.v-sport-visual img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+}
+
+/* Блок з текстом */
+.v-sport-info {
+    flex: 1;
+    padding-left: 100px;
+}
+
+.v-sport-title {
+    font-family: 'Apercu Pro', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    color: #ffffff;
+    font-weight: 300;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.v-sport-description {
+    font-family: 'Apercu Pro', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.5); /* Напівпрозорий як на макеті */
+    max-width: 450px;
+    margin-bottom: 60px;
+    font-weight: 300;
+}
+
+/* Стилізація PDF посилання */
+.v-sport-pdf-link {
+    font-family: 'Apercu Pro', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.v-sport-pdf-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #ffffff;
+    transition: opacity 0.3s ease;
+}
+
+.v-sport-pdf-link:hover::after {
+    opacity: 0.5; /* Ефект при наведенні */
+}
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .v-sport-container {
+        flex-direction: column;
+    }
+    .v-sport-info {
+        padding-left: 0;
+        margin-top: 50px;
+    }
+    .v-sport-visual {
+        width: 100%;
+    }
+}
+
+.v-kids-section {
+    background-color: #122223; /* Фірмовий темно-зелений */
+    padding: 150px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Декоративна лінія фону */
+.v-kids-decor {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.v-kids-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+    align-items: flex-start;
+}
+
+/* Заголовок секції */
+.v-kids-header {
+    flex: 1;
+}
+
+.v-kids-title {
+    font-size: clamp(48px, 8vw, 110px); /* Масштабований розмір */
+    font-weight: 100;
+    color: #ffffff;
+    font-weight: 300;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+/* Контент з описом */
+.v-kids-content {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 40px; /* Зміщення тексту нижче рівня заголовка */
+}
+
+.v-kids-description {
+    max-width: 480px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.5); /* Напівпрозорий як на скріншоті */
+    font-weight: 300;
+}
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .v-kids-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .v-kids-content {
+        justify-content: flex-start;
+        padding-top: 0;
+    }
+    
+    .v-kids-description {
+        max-width: 100%;
+    }
+}
+
+.v-kids-slider-section {
+    background-color: #122223;
+    padding: 80px 0;
+    position: relative;
+}
+
+.v-kids-slide-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    align-items: center;
+    min-height: 600px;
+}
+
+.v-kids-slide-info {
+    flex: 1;
+    padding-right: 80px;
+}
+
+.v-kids-slide-title {
+    font-family: 'Apercu Pro', serif;
+    font-weight: 100;
+    font-size: clamp(40px, 6vw, 80px);
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.v-kids-slide-desc {
+    font-family: 'Apercu Pro', serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 450px;
+}
+
+.v-kids-slide-image {
+    flex: 1.2;
+    height: 500px;
+}
+
+.v-kids-slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Навігація */
+.v-kids-navigation {
+    position: absolute;
+    bottom: 50px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+.v-nav-arrow {
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.v-nav-arrow:hover {
+    opacity: 0.6;
+}
+
+.v-slide-counter {
+    color: #ffffff;
+    font-family: 'Apercu Pro', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-left: 20px;
+}
+
+@media (max-width: 992px) {
+    .v-kids-slide-container { flex-direction: column; }
+    .v-kids-slide-info { padding-right: 0; margin-bottom: 40px; }
+    .v-kids-slide-image { height: 350px; width: 100%; }
+}

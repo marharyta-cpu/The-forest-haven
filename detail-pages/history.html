@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Історія | The Forest Haven</title>
+    <link rel="stylesheet" href="/css/styles.css"> <link rel="stylesheet" href="/css/history.css"> <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+</head>
+<body class="history-page">
+<div id="v-transition-overlay" class="v-active"></div>
+    <header class="v-header">
+    <div class="v-container">
+        <div class="v-nav-left">
+            <button class="v-menu-trigger">
+                <span class="v-burger"></span>
+                <span class="v-menu-text">МЕНЮ</span>
+            </button>
+        </div>
+
+        <div class="v-logo-box">
+            <a href="/index.html" class="v-logo-link">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+            </a>
+        </div>
+
+        <div class="v-nav-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ НОМЕР</a>
+        </div>
+    </div>
+    </header>
+
+    <div id="full-menu" class="v-full-menu">
+    <div class="v-menu-header">
+        <button class="v-close-menu" onclick="toggleMenu()">
+            <span class="v-close-icon">✕</span> ЗАКРИТИ
+        </button>
+         <div class="v-logo-box">
+                <span class="v-logo-main">the forest haven</span>
+                <span class="v-logo-sub">relax park</span>
+        </div>
+        <div class="v-menu-right">
+            <a href="/detail-pages/booking.html" class="v-btn-book">ЗАБРОНЮВАТИ НОМЕР</a>
+        </div>
+    </div>
+
+    <div class="v-menu-content">
+        <div class="v-menu-left">
+            <ul class="v-menu-links">
+    <li onmouseenter="changeMenuPreview('rooms')" onclick="navigateToPage('../index.html#rooms')">
+        <span class="v-num">(01)</span> КОТЕДЖІ ТА НОМЕРІ/
+    </li>
+    <li onmouseenter="changeMenuPreview('restaurant')" onclick="navigateToPage('../index.html#food')">
+        <span class="v-num">(02)</span> РЕСТОРАНИ ТА БАРИ/
+    </li>
+    <li onmouseenter="changeMenuPreview('spa')" onclick="navigateToPage('../index.html#spa')">
+        <span class="v-num">(03)</span> SPA & BEAUTY/
+    </li>
+    <li onmouseenter="changeMenuPreview('mice')" onclick="navigateToPage('../detail-pages/mice.html')">
+        <span class="v-num">(04)</span> MICE/
+    </li>
+    <li onmouseenter="changeMenuPreview('active')" onclick="navigateToPage('../index.html#rest')">
+        <span class="v-num">(05)</span> АКТИВНИЙ ВІДПОЧИНОК/
+    </li>
+</ul>
+        </div>
+        <div class="v-menu-right-preview">
+            <div class="v-preview-box">
+                <span id="preview-category" class="v-preview-label">{НОМЕРИ — 5}</span>
+                <h2 id="preview-title" class="v-preview-title">Номери</h2>
+                <img id="menu-preview-img" src="/images/room.png" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <main>
+        <section class="history-hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h2 class="fade-in">ІСТОРІЯ</h2>
+            </div>
+        </section>
+
+        <section class="history-content-block">
+            <div class="container">
+                <div class="history-grid">
+                    <div class="history-text fade-up">
+                        <span class="sub-title">ЯК ВСЕ ПОЧИНАЛОСЯ</span>
+                        <h2>Філософія спокою у серці лісу</h2>
+                        <p>The Forest Haven — це не просто готель. Це втілення мрії про місце, де архітектура не сперечається з природою, а стає її частиною. Ми почали свій шлях у 2015 році, знайшовши це унікальне місце серед вікових сосен.</p>
+                        <p>Кожен камінь, кожна дошка в наших котеджах були обрані з повагою до екосистеми, щоб ви могли відчути справжнє перезавантаження.</p>
+                    </div>
+                    <div class="history-image fade-up">
+                        <img src="/images/history-1.jpg" alt="Будівництво Forest Haven">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="v-philosophy-section">
+    <div class="v-philosophy-container">
+        <h2 class="v-philosophy-title fade-up">
+            МИ ВТІЛИЛИ СТИЛЬ, ДЕ МАТІНКА ПРИРОДА Є ГОЛОВНОЮ, І ЦЕ ПРАВИЛО Є НЕПОРУШНИМ.
+        </h2>
+        
+        <div class="v-philosophy-subtext fade-up">
+            <p>
+                Ми дуже пишаємося тим, що не вирубали жодного дерева протягом періоду будівництва. 
+                Бережне ставлення до існуючого навколишнього середовища є однією із найважливіших місій нашого проєкту.
+            </p>
+        </div>
+    </div>
+    </section>
+
+
+    <section class="v-territory-slider">
+    <div class="v-slider-container">
+        <button class="v-slider-btn prev" onclick="moveSlider(-1)">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+
+        <div class="v-slider-wrapper">
+            <div class="v-slides-inner" id="slides-inner">
+                <div class="v-slide">
+                    <img src="/images/territory-1.jpg" alt="Територія 1">
+                </div>
+                <div class="v-slide">
+                    <img src="/images/territory-2.jpg" alt="Територія 2">
+                </div>
+                <div class="v-slide">
+                    <img src="/images/territory-3.jpg" alt="Територія 3">
+                </div>
+            </div>
+        </div>
+
+        <button class="v-slider-btn next" onclick="moveSlider(1)">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </button>
+
+        <div class="v-slider-counter">
+            <span id="current-slide">1</span> / 3
+        </div>
+    </div>
+    </section>
+
+    <section class="v-concept-section">
+    <div class="v-container">
+        <div class="v-concept-grid">
+            <div class="v-concept-image fade-up">
+                <img src="/images/concept-decor.jpg" alt="Декор концепції">
+            </div>
+
+            <div class="v-concept-content fade-up">
+                <h2 class="v-concept-title">КОНЦЕПЦІЯ</h2>
+                <div class="v-concept-text">
+                    <p>Ми пропонуємо нашим гостям концепцію гостинності, що є набагато більшою, ніж стандартний підхід — ліжко та їжа. Концепція нашого проєкту має чіткі реальні цілі:</p>
+                    <ul class="v-concept-list">
+                        <li>— захист навколишнього середовища.</li>
+                        <li>— збереження лісів.</li>
+                        <li>— вирощування органічної городини, тощо.</li>
+                    </ul>
+                    <p>Ми створили дизайн, який стовідсотково інтегрований в існуючий ландшафт, і, не в якому разі не шкодить природному середовищу.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <footer class="v-footer" id="#footer">
+    <div class="v-footer-container-fluid">
+        <div class="v-footer-grid">
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Ресторани та бари/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/food-forest.html')">Food & Forest</li>
+                    <li onclick="navigateToPage('/detail-pages/lobby-bar.html')">Lobby Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/phyto-bar.html')">Phyto Bar</li>
+                    <li onclick="navigateToPage('/detail-pages/pool-bar.html')">Pool Bar</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Про нас/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/history.html')">Історія</li>
+                    <li onclick="navigateToPage('/detail-pages/contacts.html')">Контакти</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title">Котеджі та номери/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/rooms.html')">Номери</li>
+                    <li onclick="navigateToPage('/detail-pages/cottages.html')">Котеджі</li>
+                    <li onclick="navigateToPage('/detail-pages/chalet.html')">Шале</li>
+                    <li onclick="navigateToPage('/detail-pages/villas.html')">Вілли</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('spa.html')">Spa & Beauty/</h4>
+                <ul class="v-footer-list">
+                    <li onclick="navigateToPage('/detail-pages/spa.html')">Relax SPA</li>
+                    <li onclick="navigateToPage('/detail-pages/wellness.html')">Wellness</li>
+                </ul>
+            </div>
+
+            <div class="v-footer-col">
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/activities.html')">Активний відпочинок/</h4>
+                <h4 class="v-footer-title" onclick="navigateToPage('/detail-pages/mice.html')">MICE/</h4>
+
+                <div class="v-footer-socials">
+                    <span onclick="window.open('https://facebook.com')">Facebook</span>
+                    <span onclick="window.open('https://instagram.com')">Instagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="v-footer-bottom">
+            <div class="v-copyright">
+                <span class="v-c-circle">©</span> УСІ ПРАВА ЗАХИЩЕНІ 2026. THE FOREST HAVEN RELAX PARK
+            </div>
+            <div class="v-developer">
+                РОЗРОБЛЕНО <span><i>margowxw</i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <div id="v-transition-overlay"></div>
+    <script src="/js/history.js"></script>
+</body>
+</html>
